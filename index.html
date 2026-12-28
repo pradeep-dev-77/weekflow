@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WeekFlow</title>
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<aside>
+  <strong class="brand">WeekFlow</strong>
+  <nav><button data-view="planner" class="active">Planner</button><button data-view="dashboard">Dashboard</button></nav>
+  <button id="theme"></button>
+</aside>
+<main>
+  <header>
+    <h1 id="range"></h1>
+    <div><button id="prev">Previous</button><button id="now">This week</button><button id="next">Next</button></div>
+  </header>
+  <div class="toolbar"><button id="add" class="primary">Add task</button><button id="copy">Copy previous week</button><button id="clear">Clear week</button></div>
+  <section id="planner">
+    <div class="filters">
+      <input id="search" type="search" placeholder="Search this week" aria-label="Search this week">
+      <select id="fPriority" aria-label="Priority"><option value="">Any priority</option></select>
+      <select id="fCategory" aria-label="Category"><option value="">Any category</option></select>
+      <select id="fStatus" aria-label="Status"><option value="">Any status</option><option value="pending">Pending</option><option value="done">Completed</option></select>
+    </div>
+    <div id="week"></div>
+  </section>
+  <section id="dashboard" hidden></section>
+</main>
+<dialog id="modal">
+  <form id="form">
+    <h2 id="formTitle"></h2>
+    <label>Title<input name="title" maxlength="100" required></label>
+    <label>Description<textarea name="description" rows="3"></textarea></label>
+    <div class="row"><label>Planned day<input type="date" name="date" required></label><label>Deadline (optional)<input type="date" name="deadline"></label></div>
+    <div class="row"><label>Priority<select name="priority"></select></label><label>Category<select name="category"></select></label></div>
+    <div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary">Save task</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="js/storage.js"></script><script src="js/tasks.js"></script><script src="js/planner.js"></script><script src="js/dashboard.js"></script><script src="js/app.js"></script>
+</body>
+</html>
