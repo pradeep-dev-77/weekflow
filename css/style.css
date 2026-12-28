@@ -1,0 +1,52 @@
+:root{--bg:#f3f1f8;--surface:#fff;--col:#e8e4f1;--text:#241d36;--muted:#645c7a;--line:#d8d2e5;--accent:#6536a8;--high:#bb2b4a;--mid:#8d5b00;--low:#1f7350;color-scheme:light}
+:root[data-theme=dark]{--bg:#15121f;--surface:#282337;--col:#1e1a2b;--text:#eeeaf8;--muted:#aca4c2;--line:#3d3653;--accent:#b794f6;--high:#ff7d93;--mid:#ecb551;--low:#6cd3a0;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{font:14px/1.5 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);display:grid;grid-template-columns:180px minmax(0,1fr);min-height:100vh}
+aside{background:var(--surface);border-right:1px solid var(--line);padding:22px 12px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}
+.brand{font-size:22px;color:var(--accent)}
+nav{display:grid;gap:4px;flex:1;align-content:start}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 11px;transition:background .2s,transform .2s}
+button:hover{background:var(--col);transform:translateY(-1px)}
+nav .active{background:var(--col);font-weight:700}
+.primary,.primary:hover{background:var(--accent);color:var(--surface)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input,select,textarea{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+input[type=checkbox]{width:17px;height:17px;flex:none;margin-top:2px;accent-color:var(--accent)}
+main{padding:22px}
+header,header div,.toolbar,.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header{justify-content:space-between;margin-bottom:14px}
+h1{font-size:25px}h2{font-size:15px}
+.toolbar{margin-bottom:14px}
+.filters{display:grid;grid-template-columns:2fr repeat(3,1fr);gap:8px;margin-bottom:14px}
+#week{display:grid;grid-template-columns:repeat(7,minmax(175px,1fr));gap:10px;overflow-x:auto;padding:3px 3px 12px}
+.day{background:var(--col);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:9px;min-height:360px;border-top:4px solid var(--line)}
+.day.today{border-top-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.day.over{outline:2px dashed var(--accent)}
+.day h2{display:flex;justify-content:space-between;align-items:center}.day h2 b{font-size:22px}
+progress{display:block;width:100%;height:7px;accent-color:var(--accent)}
+.card,.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px}
+.card{display:grid;gap:7px;cursor:grab;overflow-wrap:anywhere;animation:in .2s}
+.card:hover{box-shadow:0 6px 16px #0002}
+.title{display:flex;flex-direction:row;gap:8px;align-items:flex-start;font-weight:600}
+.done .title span{text-decoration:line-through;color:var(--muted)}
+.card p,small,.empty{color:var(--muted)}
+.badge{border:1px solid;border-radius:20px;padding:0 8px;font-size:12px;font-weight:600}
+.High{color:var(--high)}.Medium{color:var(--mid)}.Low{color:var(--low)}
+.late,[data-delete]{color:var(--high)}
+.meta select{width:auto;padding:2px}.card button{padding:2px 7px;font-size:13px}
+.empty{text-align:center;padding:14px 0}
+[data-add]{margin-top:auto}
+#dashboard{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:start}
+.stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.panel{display:grid;gap:9px;padding:16px}.stat b{font-size:30px}
+dialog{margin:auto;width:min(500px,94vw);border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);padding:20px}
+dialog::backdrop{background:#100b1daa}
+dialog[open]{animation:in .2s}
+form{display:grid;gap:12px}label{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.row,.actions{display:flex;gap:10px}.actions{justify-content:flex-end}
+#toast{position:fixed;right:18px;bottom:18px;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:9px;opacity:0;pointer-events:none;transform:translateY(12px);transition:.25s}
+#toast.show{opacity:1;transform:none}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
